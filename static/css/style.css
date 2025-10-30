@@ -1,0 +1,301 @@
+/* --- Configurações Gerais --- */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+/* CORREÇÃO ACIMA: O URL do @import está limpo, sem colchetes [].
+*/
+
+:root {
+    --primary-color: #d9480f; /* Laranja principal */
+    --primary-dark: #c0400c;
+    --background-color: #f8f7f5;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --text-light: #666;
+    --border-color: #eee;
+    --shadow: 0 8px 30px rgba(0,0,0,0.07);
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding-top: 80px; /* Espaço para a navbar fixa */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background: var(--card-background);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.navbar .logo {
+    font-family: 'Playfair Display', serif;
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: bold;
+    padding: 1rem;
+    transition: color 0.3s ease;
+}
+
+.nav-links li a:hover, .nav-links li a.active {
+    color: var(--primary-color);
+}
+
+/* --- Cabeçalho de Busca --- */
+.search-header {
+    text-align: center;
+    padding: 2rem 0;
+}
+
+.search-header p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+.search-bar {
+    display: flex;
+    box-shadow: var(--shadow);
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+#ingredients-input {
+    flex-grow: 1;
+    border: none;
+    padding: 1.2rem 1.5rem;
+    font-size: 1rem;
+    outline: none;
+}
+
+#generate-btn {
+    border: none;
+    background: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    padding: 0 2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+#generate-btn:hover {
+    background: var(--primary-dark);
+}
+
+#generate-btn:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+/* --- Loading Spinner --- */
+#loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 4rem;
+    color: var(--text-light);
+    font-size: 1.1rem;
+    gap: 12px;
+}
+
+.spinner {
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border-left-color: var(--primary-color);
+    animation: spin 1s ease infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- Grid de Receitas --- */
+#recipes-grid {
+    display: grid;
+    /* Faz o grid ter 1 ou 2 colunas dependendo do espaço */
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+/* --- Cartão de Receita (Baseado na imagem) --- */
+.recipe-card {
+    background: var(--card-background);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.recipe-card-header {
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.recipe-card-header h2 {
+    font-family: 'Playfair Display', serif;
+    margin: 0;
+    font-size: 1.8rem;
+    color: var(--text-color);
+}
+
+.favorite-btn {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.favorite-btn:hover {
+    transform: scale(1.1);
+}
+
+.favorite-btn.saved {
+    color: #ff4d4d; /* Cor de "favoritado" */
+}
+
+.recipe-card-info {
+    display: flex;
+    justify-content: space-around;
+    padding: 1rem 2rem;
+    background: #fdfdfd;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-item {
+    text-align: center;
+    color: var(--text-light);
+}
+
+.info-item i {
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.info-item span {
+    font-weight: bold;
+    color: var(--text-color);
+    display: block;
+}
+
+.recipe-card-body {
+    padding: 1.5rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Coluna 1: Ingredientes, Coluna 2: Preparo */
+    gap: 2rem;
+}
+
+.recipe-card h3 {
+    font-family: 'Playfair Display', serif;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 0.5rem;
+}
+
+.recipe-ingredients ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+}
+
+.recipe-ingredients li {
+    position: relative;
+    padding-left: 25px; /* Espaço para o ícone */
+    margin-bottom: 0.5rem;
+    line-height: 1.6;
+}
+
+/* Simula o "tick" da imagem */
+.recipe-ingredients li::before {
+    content: '\f00c'; /* Ícone de check do FontAwesome */
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 5px;
+    color: var(--primary-color);
+}
+
+.recipe-steps ol {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    counter-reset: step-counter;
+}
+
+.recipe-steps li {
+    position: relative;
+    padding-left: 35px; /* Espaço para o número */
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+/* Cria o contador "01, 02, 03..." */
+.recipe-steps li::before {
+    counter-increment: step-counter;
+    content: counter(step-counter, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: bold;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .recipe-card-body {
+        grid-template-columns: 1fr; /* Ingredientes e Preparo um em cima do outro */
+    }
+}

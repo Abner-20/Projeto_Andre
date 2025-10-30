@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master Chef Gemini</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+</head>
+<body>
+    
+    <nav class="navbar">
+        <div class="container">
+            <h1 class="logo">🍳 Master Chef</h1>
+            <ul class="nav-links">
+                <li><a href="#" id="nav-buscar">Buscar</a></li>
+                <li><a href="#" id="nav-favoritos">Favoritos</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <header class="search-header">
+            <p>Não sabe o que cozinhar? Diga-me os ingredientes que você tem!</p>
+            <form id="recipe-form">
+                <div class="search-bar">
+                    <input type="text" id="ingredients-input" placeholder="Ex: frango, arroz, tomate...">
+                    <button type="submit" id="generate-btn">
+                        <i class="fas fa-search"></i> Gerar Receita
+                    </button>
+                </div>
+            </form>
+        </header>
+
+        <main>
+            <div id="loading" class="hidden">
+                <div class="spinner"></div>
+                <span>O Chef está pensando...</span>
+            </div>
+
+            <div id="recipes-grid">
+                </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', path='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Ambiente Virtual do Python
+.venv/
+
+# Ficheiros de Cache do Python
+__pycache__/
+
+# Ficheiro de Chave de API Secreta
+.env
+
+# Ficheiro do Banco de Dados SQLite
+recipes.db
+
+# Ficheiros de cache do VS Code (Opcional, mas recomendado)
+.vscode/
